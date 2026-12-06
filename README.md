@@ -47,7 +47,7 @@ The map uses **Google Maps** once a key is set. Until then, or if Google rejects
 To switch on Google Maps:
 
 1. In Google Cloud, enable the **Maps JavaScript API** on a project with billing turned on.
-2. Create an API key and restrict it to **Websites** (HTTP referrers), for example `https://efmcc-27ea5.web.app/*` and your own domain. Under API restrictions, allow only the Maps JavaScript API.
+2. Create an API key and restrict it to **Websites** (HTTP referrers). Add every address the site is served from: `https://efmccambridge.co.uk/*`, `https://www.efmccambridge.co.uk/*`, `https://efmcc-27ea5.web.app/*` and `https://efmcc-27ea5.firebaseapp.com/*`. A missing one makes Google reject the key there (`RefererNotAllowedMapError` in the console) and the page falls back to the OpenStreetMap map. Under API restrictions, allow only the Maps JavaScript API.
 3. Create a **Map ID** (Google Maps Platform, Map management, type JavaScript). The pins need one.
 4. In `js/site.js`, set `GOOGLE_MAPS.key` and `GOOGLE_MAPS.mapId`.
 
