@@ -135,7 +135,7 @@
               content: el,
               gmpClickable: true
             });
-            marker.addListener("click", function () {
+            marker.addEventListener("gmp-click", function () {
               info.setContent(popupHTML(o));
               info.open({ anchor: marker, map: map });
             });
