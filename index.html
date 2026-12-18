@@ -20,10 +20,10 @@
 <meta name="theme-color" content="#ffffff">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=e3ee0954">
+<link rel="stylesheet" href="css/site.css?v=8ea18f72">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script src="js/site.js?v=048140e0" defer></script>
+<script src="js/site.js?v=2871a374" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -211,14 +211,21 @@
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-h" data-hero>
+<section class="hero hero--banner" aria-labelledby="hero-h" data-hero>
+  <div class="hero__art" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 760px)" type="image/webp" srcset="assets/hero/bridge-crop-800.webp 800w, assets/hero/bridge-crop-1200.webp 1200w" sizes="100vw">
+      <source type="image/webp" srcset="assets/hero/bridge-1024.webp 1024w, assets/hero/bridge-1600.webp 1600w, assets/hero/bridge-2560.webp 2560w" sizes="100vw">
+      <img src="assets/hero/bridge-1600.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async" data-hero-art>
+    </picture>
+  </div>
   <div class="wrap hero__grid hero__grid--solo">
     <div>
       <h1 id="hero-h"><span class="line"><span style="--i:0">Accountancy, audit</span></span> <span class="line"><span style="--i:1">and tax advisory</span></span> <span class="line"><span style="--i:2">across the <span class="accent">UK and Ireland.</span></span></span></h1>
       <p class="hero__lede" data-reveal style="--i:3">Chartered Accountants, Chartered Tax Advisers and Registered Auditors, established in 1935, serving businesses and private clients across the UK and Ireland.</p>
       <div class="btn-row" data-reveal style="--i:4">
-        <a class="btn" href="contact.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Find your nearest office</a>
-        <a class="btn btn--ghost" href="services.html">Our services</a>
+        <a class="btn btn--light" href="contact.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Find your nearest office</a>
+        <a class="btn btn--outline-light" href="services.html">Our services</a>
       </div>
       <dl class="facts" data-reveal style="--i:5">
         <div class="fact"><dt>Years in practice</dt><dd>90+</dd></div>

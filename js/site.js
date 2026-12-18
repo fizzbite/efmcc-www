@@ -45,6 +45,22 @@
     }, 1200);
   }
 
+  // ---- Hero banner: the art drifts slower than the page (parallax) ----
+  var art = document.querySelector("[data-hero-art]");
+  if (art && !reduce) {
+    var wide = window.matchMedia("(min-width: 761px)");
+    var ticking = false;
+    var shift = function () {
+      ticking = false;
+      var y = window.scrollY;
+      art.style.setProperty("--hero-shift", (wide.matches && y < window.innerHeight * 1.2 ? Math.round(y * 0.3) : 0) + "px");
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(shift); }
+    }, { passive: true });
+    shift();
+  }
+
   // ---- Office map ----
   // Google Maps once GOOGLE_MAPS.key is set; until then an OpenStreetMap
   // fallback (self-hosted Leaflet) so the map always shows. Either way it
