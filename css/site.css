@@ -189,6 +189,61 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .facts { gap: 0.75rem 1rem; } .fact + .fact { padding-left: 1rem; } .fact dd { font-size: var(--step-1); } }
 
+/* Bridge banner: the illustration fills the hero, its open navy sky on the
+   left carries the type. Below 760px the art drops under the text, cropped
+   to the bridge and town. */
+.hero--banner {
+  --banner: #355166;          /* sampled from the illustration's sky */
+  --banner-deep: #1b354c;
+  --sand: #e8cf98;            /* the illustration's gold, lightened for text */
+  isolation: isolate;
+  min-height: min(86vh, 50rem);
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--banner);
+  color: #fff;
+}
+.hero--banner::before { display: none; }
+.hero__art { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero__art::after {
+  /* keeps the text side legible when the bridge creeps left on mid widths */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(53 81 102 / 0.92) 0%, rgb(53 81 102 / 0.55) 32%, rgb(53 81 102 / 0) 55%);
+}
+.hero__art img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%;
+  translate: 0 var(--hero-shift, 0px); scale: 1.04;
+}
+.hero--banner h1 { color: #fff; text-wrap: balance; }
+.hero--banner h1 .accent { color: var(--sand); }
+.hero--banner .hero__grid--solo > div { max-width: 40rem; }
+.hero--banner .hero__lede { max-width: 36ch; }
+.hero--banner .hero__lede { color: rgb(255 255 255 / 0.88); text-shadow: 0 1px 12px rgb(27 53 76 / 0.6); }
+.hero--banner h1 { text-shadow: 0 2px 24px rgb(27 53 76 / 0.35); }
+.hero--banner .fact dt { color: rgb(255 255 255 / 0.72); }
+.hero--banner .fact dd { color: #fff; }
+.hero--banner .fact + .fact { border-left-color: rgb(255 255 255 / 0.28); }
+.hero--banner :focus-visible { outline-color: #fff; }
+@media (min-width: 1280px) {
+  /* give the type its own sky: the art is sized to the banner's height and
+     pushed slightly past the right edge, so the towers clear the headline;
+     any gap on the left fades into the banner colour */
+  .hero__art img {
+    position: absolute; top: 0; right: -11%; width: auto; height: 100%; max-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+  }
+  .hero__art::after { background: linear-gradient(90deg, rgb(53 81 102 / 0.85) 0%, rgb(53 81 102 / 0.6) 35%, rgb(53 81 102 / 0) 55%); }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+  .hero__art::after { background: linear-gradient(90deg, rgb(53 81 102 / 0.95) 0%, rgb(53 81 102 / 0.75) 45%, rgb(53 81 102 / 0.1) 80%); }
+}
+@media (max-width: 760px) {
+  .hero--banner { min-height: 0; padding-bottom: 0; }
+  .hero__art { position: relative; order: 2; z-index: 0; margin-top: clamp(2rem, 6vw, 3rem); aspect-ratio: 1696 / 1199; }
+  .hero__art::after { background: linear-gradient(180deg, var(--banner) 0%, rgb(53 81 102 / 0) 28%); }
+  .hero__art img { translate: none; scale: 1; }
+  .hero--banner h1, .hero--banner .hero__lede { text-shadow: none; }
+}
+
 /* ---------- Selection marks ---------- */
 
 .radio { position: relative; width: 1.35rem; height: 1.35rem; }
@@ -366,6 +421,13 @@ textarea.input { min-height: 8.5rem; resize: vertical; line-height: 1.5; }
   html.js .hero h1 .line { overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   html.js .hero h1 .line > span { display: inline-block; transform: translate3d(0, 105%, 0); transition: transform 1.15s var(--ease) calc(120ms + var(--i, 0) * 110ms); }
   html.js .hero.is-in h1 .line > span { transform: none; }
+  /* banner art settles in as the headline rises */
+  html.js .hero--banner .hero__art img { opacity: 0; scale: 1.12; transition: opacity 1.4s var(--ease), scale 2.4s var(--ease); }
+  html.js .hero--banner.is-in .hero__art img { opacity: 1; scale: 1.04; }
+  @media (max-width: 760px) {
+    html.js .hero--banner .hero__art img { scale: 1.08; }
+    html.js .hero--banner.is-in .hero__art img { scale: 1; }
+  }
 
   /* The one authored scroll moment: the two jurisdictions arrive from
      opposite sides, the border between them draws down, then the band
